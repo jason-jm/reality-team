@@ -47,9 +47,10 @@ class Page:
         k = self.shot(key); w, h = dims(k)
         src = f"{self.pre}assets/shots/{k}"
         load = 'loading="lazy" decoding="async"' if lazy else ('fetchpriority="high"' if eager_hi else 'decoding="async"')
-        sets = [f"{src}-sm.webp 800w"] + ([f"{src}-md.webp 1400w"] if w > 1400 else []) + [f"{src}.webp {w}w"]
-        return (f'<img class="{cls}" src="{src}-md.webp" srcset="{", ".join(sets)}" sizes="{sizes}" '
-                f'data-full="{src}.webp" width="{w}" height="{h}" alt="{e(alt)}" {load}>')
+        u = lambda suffix: f"{src}{suffix}.webp?v={fver(f'shots/{k}{suffix}.webp')}"
+        sets = [f"{u('-sm')} 800w"] + ([f"{u('-md')} 1400w"] if w > 1400 else []) + [f"{u('')} {w}w"]
+        return (f'<img class="{cls}" src="{u('-md')}" srcset="{", ".join(sets)}" sizes="{sizes}" '
+                f'data-full="{u('')}" width="{w}" height="{h}" alt="{e(alt)}" {load}>')
     def icon(self, app, size_cls="", label=True):
         k = app["key"]; p = f"{self.pre}assets/icons/{k}"
         alt = f' role="img" aria-label="{e(app["name"])}"' if label else ' aria-hidden="true"'
@@ -63,9 +64,10 @@ def poster(P, a, first, alt):
     the whole first screenshot)."""
     k = a["key"]; spec = POSTERS[k]
     win = P.shot(spec["win"]); w, h = dims(win)
-    full = f"{P.pre}assets/shots/{P.shot(first[0])}.webp"
+    full = f"{P.pre}assets/shots/{P.shot(first[0])}.webp?v={fver(f'shots/{P.shot(first[0])}.webp')}"
     src = f"{P.pre}assets/shots/{win}"
-    sets = [f"{src}-sm.webp 800w"] + ([f"{src}-md.webp 1400w"] if w > 1400 else []) + [f"{src}.webp {w}w"]
+    u = lambda suffix: f"{src}{suffix}.webp?v={fver(f'shots/{win}{suffix}.webp')}"
+    sets = [f"{u('-sm')} 800w"] + ([f"{u('-md')} 1400w"] if w > 1400 else []) + [f"{u('')} {w}w"]
     wide = w / h >= 2
     sizes = "(min-width: 1208px) 1040px, calc(100vw - 96px)" if wide else "(min-width: 1208px) 700px, (min-width: 820px) 60vw, calc(100vw - 72px)"
     tag = "<br>".join(e(x) for x in P.t(spec["tag"]).split("\n"))
@@ -75,7 +77,7 @@ def poster(P, a, first, alt):
           {P.icon(a, "xl")}
           <p class="poster-tag">{tag}</p>
         </div>
-        <button class="zoom poster-ui" type="button" data-index="0"><img src="{src}-md.webp" srcset="{", ".join(sets)}" sizes="{sizes}" data-full="{full}" width="{w}" height="{h}" alt="{e(alt)}" decoding="async" loading="lazy"></button>
+        <button class="zoom poster-ui" type="button" data-index="0"><img src="{u('-md')}" srcset="{", ".join(sets)}" sizes="{sizes}" data-full="{full}" width="{w}" height="{h}" alt="{e(alt)}" decoding="async" loading="lazy"></button>
       </div>
       <figcaption>{e(P.t(first[1]))}</figcaption>
     </figure>'''
