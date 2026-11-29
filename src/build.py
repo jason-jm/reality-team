@@ -5,11 +5,12 @@
 """
 import html, os, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from content import SITE, APPS, HERO_TOP, HERO_BOTTOM
+from content import SITE, APPS, HERO_TOP, HERO_BOTTOM, POSTERS
 
 ROOT = sys.argv[1]
 LANGS = {"zh": 0, "en": 1}
-LOCALIZED = {"nas-wall", "nas-detail", "nas-subtitles", "office-slides", "office-pages", "office-sheets", "office-home"}
+LOCALIZED = {"nas-wall", "nas-detail", "nas-subtitles", "office-slides", "office-pages", "office-sheets", "office-home",
+             "office-win", "nas-win"}
 
 _dims = {}
 def dims(key):
@@ -25,6 +26,13 @@ import hashlib
 VER = {f: hashlib.sha256(open(os.path.join(HERE, f), "rb").read()).hexdigest()[:8] for f in ("site.css", "site.js")}
 
 def e(s): return html.escape(s, quote=True)
+
+_fv = {}
+def fver(rel):
+    """cache-busting tag for a file under assets/: first 8 hex digits of its SHA-256"""
+    if rel not in _fv:
+        _fv[rel] = hashlib.sha256(open(f"{ROOT}/assets/{rel}", "rb").read()).hexdigest()[:8]
+    return _fv[rel]
 
 class Page:
     def __init__(self, lang):
@@ -45,8 +53,33 @@ class Page:
     def icon(self, app, size_cls="", label=True):
         k = app["key"]; p = f"{self.pre}assets/icons/{k}"
         alt = f' role="img" aria-label="{e(app["name"])}"' if label else ' aria-hidden="true"'
-        return (f'<span class="icon {size_cls}"{alt}><img src="{p}-bg.webp" alt="" class="l0">'
-                f'<img src="{p}-fg2.webp" alt="" class="l1"><img src="{p}-fg3.webp" alt="" class="l2"></span>')
+        v = lambda layer: fver(f"icons/{k}-{layer}.webp")
+        return (f'<span class="icon {size_cls}"{alt}><img src="{p}-bg.webp?v={v("bg")}" alt="" class="l0">'
+                f'<img src="{p}-fg2.webp?v={v("fg2")}" alt="" class="l1"><img src="{p}-fg3.webp?v={v("fg3")}" alt="" class="l2"></span>')
+
+def poster(P, a, first, alt):
+    """The app's poster: its icon's material as the backdrop, the round icon, a short line, and its window
+    at about native size (the window file is the first screenshot cut out of the room; the lightbox opens
+    the whole first screenshot)."""
+    k = a["key"]; spec = POSTERS[k]
+    win = P.shot(spec["win"]); w, h = dims(win)
+    full = f"{P.pre}assets/shots/{P.shot(first[0])}.webp"
+    src = f"{P.pre}assets/shots/{win}"
+    sets = [f"{src}-sm.webp 800w"] + ([f"{src}-md.webp 1400w"] if w > 1400 else []) + [f"{src}.webp {w}w"]
+    wide = w / h >= 2
+    sizes = "(min-width: 1208px) 1040px, calc(100vw - 96px)" if wide else "(min-width: 1208px) 700px, (min-width: 820px) 60vw, calc(100vw - 72px)"
+    tag = "<br>".join(e(x) for x in P.t(spec["tag"]).split("\n"))
+    return f'''<figure class="poster poster-{spec["tone"]}{" poster-wide" if wide else ""}" data-gallery="{k}">
+      <div class="poster-art" style="background-image: url({P.pre}assets/posters/{k}.webp?v={fver(f"posters/{k}.webp")})">
+        <div class="poster-copy">
+          {P.icon(a, "xl")}
+          <p class="poster-tag">{tag}</p>
+        </div>
+        <button class="zoom poster-ui" type="button" data-index="0"><img src="{src}-md.webp" srcset="{", ".join(sets)}" sizes="{sizes}" data-full="{full}" width="{w}" height="{h}" alt="{e(alt)}" decoding="async" loading="lazy"></button>
+      </div>
+      <figcaption>{e(P.t(first[1]))}</figcaption>
+    </figure>'''
+
 
 def link_label(page, kind):
     return page.s({"apk": "apk", "source": "source", "site": "site", "releases": "releases"}[kind])
@@ -73,7 +106,7 @@ def render(lang):
 <meta property="og:image" content="https://jason-jm.github.io/reality-team/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07090D">
-<link rel="icon" href="{P.pre}assets/favicon.png">
+<link rel="icon" href="{P.pre}assets/favicon.png?v={fver("favicon.png")}">
 <link rel="alternate" hreflang="zh-CN" href="https://jason-jm.github.io/reality-team/">
 <link rel="alternate" hreflang="en" href="https://jason-jm.github.io/reality-team/en/">
 <link rel="stylesheet" href="{P.pre}assets/site.css?v={VER["site.css"]}">
@@ -175,7 +208,6 @@ def render(lang):
 <section class="app{" dark" if a.get("theme") == "dark" else ""}" id="{a["key"]}" data-app="{a["key"]}" style="--c:{a["color"]};--ink:{a["ink"]};--tint:{a["tint"]}">
   <div class="wrap">
     <div class="app-head">
-      {P.icon(a, "xl")}
       <div class="app-title">
         <p class="app-meta"><span>{num:02d} / 08</span><span>{e(t(a["category"]))}</span><span class="badge">{badge}</span></p>
         <h2>{e(a["name"])}</h2>
@@ -186,10 +218,7 @@ def render(lang):
         {f'<div class="app-links">{links}</div>' if links else ''}
       </div>
     </div>
-    <figure class="shot-main" data-gallery="{a["key"]}">
-      <button class="zoom" type="button" data-index="0">{P.img(first[0], shot_alt[first[0]])}</button>
-      <figcaption>{e(t(first[1]))}</figcaption>
-    </figure>
+    {poster(P, a, first, shot_alt[first[0]])}
     <h3 class="sub">{e(s("features"))}</h3>
     <ul class="features">
 ''')

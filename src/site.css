@@ -25,18 +25,18 @@ button { font: inherit; color: inherit; }
 .skip:focus { left: 12px; }
 :focus-visible { outline: 2px solid #5B8CFF; outline-offset: 3px; border-radius: 6px; }
 
-/* ------------------------------------------------------------------ icons (three PICO layers) */
-.icon { position: relative; display: inline-block; flex: none; width: 56px; aspect-ratio: 1; border-radius: 23%;
+/* ------------------------------------------------------------------ icons (three PICO layers, round like on the headset) */
+.icon { position: relative; display: inline-block; flex: none; width: 56px; aspect-ratio: 1; border-radius: 50%;
   overflow: hidden; isolation: isolate; box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 10px 24px -10px rgba(0,0,0,.45); }
 .icon img { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .45s var(--ease); }
 .icon .l0 { transform: scale(1.04); }
-.icon.xs { width: 22px; border-radius: 6px; box-shadow: none; }
-.icon.sm { width: 32px; border-radius: 8px; }
+.icon.xs { width: 22px; box-shadow: none; }
+.icon.sm { width: 32px; }
 .icon.md { width: 52px; }
 .icon.lg { width: 88px; }
 .icon.xl { width: 104px; }
-a:hover > .icon .l1, .app-card:hover .icon .l1, .app:hover .app-head .icon .l1 { transform: translate(-1.5%, -3%) scale(1.03); }
-a:hover > .icon .l2, .app-card:hover .icon .l2, .app:hover .app-head .icon .l2 { transform: translate(-3%, -6%) scale(1.07); }
+a:hover > .icon .l1, .app-card:hover .icon .l1, .poster:hover .icon .l1 { transform: translate(-1.5%, -3%) scale(1.03); }
+a:hover > .icon .l2, .app-card:hover .icon .l2, .poster:hover .icon .l2 { transform: translate(-3%, -6%) scale(1.07); }
 
 /* ------------------------------------------------------------------ nav */
 .nav { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--nav); color: #fff; transition: background .3s, color .3s, box-shadow .3s; }
@@ -141,8 +141,7 @@ html[lang="zh-CN"] .display { letter-spacing: -.005em; line-height: 1.2; }
 
 /* ------------------------------------------------------------------ app sections */
 .app { padding: 104px 0 110px; background: linear-gradient(180deg, var(--tint) 0, #fff 560px); border-top: 1px solid var(--line); }
-.app-head { display: grid; grid-template-columns: auto minmax(0, 1.05fr) minmax(0, 1fr); gap: 28px 34px; align-items: start; }
-.app-head .icon { box-shadow: 0 1px 0 rgba(255,255,255,.2) inset, 0 22px 40px -18px var(--c); }
+.app-head { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 28px 48px; align-items: start; }
 .app-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; font-weight: 600; color: var(--ink); }
 .app-meta span:first-child { color: var(--muted); font-variant-numeric: tabular-nums; }
 .badge { padding: 3px 10px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--line); color: var(--ink-2); font-weight: 600; }
@@ -151,6 +150,25 @@ html[lang="zh-CN"] .display { letter-spacing: -.005em; line-height: 1.2; }
 .app-intro { padding-top: 34px; }
 .app-intro p { font-size: 16px; color: var(--muted); text-wrap: pretty; }
 .app-links { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+/* the poster: the icon's own material behind the round icon, a short line and the app's window, which sits at
+   about its native size (700 px wide on a desktop) so the interface stays sharp */
+.poster { margin-top: 56px; }
+.poster-art { position: relative; display: grid; grid-template-columns: minmax(230px, .6fr) minmax(0, 1.4fr); align-items: center; gap: 44px;
+  padding: clamp(28px, 4.8vw, 60px); border-radius: 28px; overflow: hidden; isolation: isolate;
+  background: var(--tint) center / cover no-repeat;
+  box-shadow: 0 50px 90px -50px rgba(14,22,40,.45), 0 0 0 1px rgba(14,22,40,.06); }
+.poster-copy { display: grid; gap: 26px; justify-items: start; align-content: center; }
+.poster .icon.xl { width: 112px; box-shadow: 0 26px 44px -20px rgba(0,0,0,.5); }
+.poster-tag { font: 700 clamp(28px, 3.3vw, 44px)/1.1 var(--display); letter-spacing: -.03em; text-wrap: balance; }
+html[lang="zh-CN"] .poster-tag { letter-spacing: 0; line-height: 1.22; }
+.poster-dark .poster-tag { color: #11161E; }
+.poster-light .poster-tag { color: #fff; }
+.poster-ui { border-radius: 0; overflow: visible; }
+.poster-ui img { width: 100%; border-radius: 14px; filter: drop-shadow(0 30px 34px rgba(10,16,28,.30)); transition: transform .8s var(--ease); }
+.poster-ui:hover img { transform: scale(1.012); }
+.poster-wide .poster-art { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+.poster-wide .poster-copy { grid-auto-flow: column; justify-content: start; align-items: center; gap: 28px; }
+.app.dark .poster-art { box-shadow: 0 60px 110px -50px color-mix(in srgb, var(--c) 55%, transparent), 0 0 0 1px rgba(255,255,255,.08); }
 .shot-main { margin-top: 56px; }
 .zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 18px; }
 .shot-main .zoom { border-radius: 22px; overflow: hidden; background: #E9ECF1; box-shadow: 0 50px 90px -50px rgba(14,22,40,.55), 0 0 0 1px rgba(14,22,40,.06); }
@@ -228,8 +246,10 @@ figcaption { margin-top: 12px; font-size: 13.5px; color: var(--muted); }
   .dock { grid-template-columns: repeat(4, 1fr); row-gap: 4px; }
   .cards { grid-template-columns: repeat(2, 1fr); }
   .common { grid-template-columns: repeat(2, 1fr); }
-  .app-head { grid-template-columns: auto 1fr; }
+  .app-head { grid-template-columns: minmax(0, 1fr); }
   .app-intro { grid-column: 1 / -1; padding-top: 0; }
+  .poster-art { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .poster-copy { grid-auto-flow: column; justify-content: start; align-items: center; gap: 24px; }
   .features { grid-template-columns: repeat(2, 1fr); }
   .gallery, .gallery:has(> figure:nth-child(4)), .gallery:has(> figure:nth-child(5)) { grid-template-columns: repeat(3, 1fr); }
 }
@@ -250,6 +270,11 @@ figcaption { margin-top: 12px; font-size: 13.5px; color: var(--muted); }
   .chapter-apps { display: none; }
   .app { padding: 76px 0 84px; }
   .icon.xl { width: 72px; }
+  .poster .icon.xl { width: 64px; }
+  .poster-art { gap: 22px; border-radius: 22px; }
+  .poster-copy { gap: 16px; }
+  .poster-tag { font-size: 22px; }
+  .poster-ui img { border-radius: 8px; filter: drop-shadow(0 16px 20px rgba(10,16,28,.28)); }
   .app-head { gap: 18px 18px; }
   .features { grid-template-columns: 1fr; }
   .gallery, .gallery:has(> figure:nth-child(4)), .gallery:has(> figure:nth-child(5)) { grid-template-columns: repeat(2, 1fr); gap: 14px; }

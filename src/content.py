@@ -91,7 +91,7 @@ APPS = [
     },
     {
         "key": "image", "chapter": "create", "name": "Reality Image Studio",
-        "color": "#18A4CE", "ink": "#0A7698", "tint": "#EBF7FB",
+        "color": "#4F7FCB", "ink": "#335FA8", "tint": "#EEF2FA",
         "category": ("图像编辑", "Image editor"),
         "version": ("1.0.0", "1.0.0"), "badge": ("1.0.0", "1.0.0"),
         "oneliner": ("基于图层的图像编辑器，支持 Photoshop PSD 导入导出。", "A layer-based image editor with Photoshop PSD import and export."),
@@ -122,7 +122,7 @@ APPS = [
     },
     {
         "key": "video", "chapter": "create", "theme": "dark", "name": "Reality Video Editor",
-        "color": "#7A45E8", "ink": "#5F2FCC", "tint": "#F2EDFD",
+        "color": "#E8833A", "ink": "#B4561C", "tint": "#FDF1E6",
         "category": ("视频剪辑", "Video editor"),
         "version": ("1.0.1", "1.0.1"), "badge": ("1.0.1 · 已发布", "1.0.1 · Released"),
         "oneliner": ("离线视频剪辑：从粗剪、调色、混音到导出成片。", "Offline video editing, from rough cut through color and sound to export."),
@@ -154,7 +154,7 @@ APPS = [
     },
     {
         "key": "cad", "chapter": "create", "name": "Reality CAD",
-        "color": "#5A6E86", "ink": "#44566D", "tint": "#EFF2F6",
+        "color": "#2E8A62", "ink": "#1F6B4A", "tint": "#EAF5EF",
         "category": ("工业设计评审", "Industrial design review"),
         "version": ("预览版", "Preview"), "badge": ("设计预览版", "Design preview"),
         "oneliner": ("面向工业设计评审的空间 CAD 工作台。", "A spatial CAD workbench for reviewing industrial design."),
@@ -186,7 +186,7 @@ APPS = [
     },
     {
         "key": "nas", "chapter": "watch", "theme": "dark", "name": "Reality NAS Player",
-        "color": "#E1354B", "ink": "#C21F35", "tint": "#FDEEF0",
+        "color": "#3F8FB4", "ink": "#276B87", "tint": "#EAF3F7",
         "category": ("NAS 影音", "NAS video player"),
         "version": ("1.2.1", "1.2.1"), "badge": ("1.2.1 · 已发布", "1.2.1 · Released"),
         "oneliner": ("连接 NAS 和媒体服务器，把影片整理成海报墙，在 VR 影院里播放。",
@@ -218,7 +218,7 @@ APPS = [
     },
     {
         "key": "transfer", "chapter": "tools", "name": "Reality File Transfer",
-        "color": "#1CAE76", "ink": "#0E8558", "tint": "#EAF8F1",
+        "color": "#3C7DD0", "ink": "#255FAA", "tint": "#EDF4FC",
         "category": ("跨设备传文件", "File transfer"),
         "version": ("1.0.0", "1.0.0"), "badge": ("1.0.0", "1.0.0"),
         "oneliner": ("PICO、Mac、Windows 之间在局域网里互传文件，不经过云端。",
@@ -249,7 +249,7 @@ APPS = [
     },
     {
         "key": "unzip", "chapter": "tools", "name": "Reality Unzip",
-        "color": "#E79B12", "ink": "#A86400", "tint": "#FDF5E6",
+        "color": "#E0A12A", "ink": "#9A6A00", "tint": "#FDF6E3",
         "category": ("压缩与解压", "Archive manager"),
         "version": ("1.0 RC", "1.0 RC"), "badge": ("1.0 候选版", "1.0 release candidate"),
         "oneliner": ("在头显上打开、预览、解压和创建压缩包。", "Open, preview, extract and create archives on the headset."),
@@ -279,7 +279,7 @@ APPS = [
     },
     {
         "key": "rocket", "chapter": "tools", "name": "Reality Rocket",
-        "color": "#4A5AE6", "ink": "#3443C8", "tint": "#EEF0FD",
+        "color": "#3358D4", "ink": "#2041A8", "tint": "#EDF1FD",
         "category": ("网络代理", "Proxy client"),
         "version": ("1.0.0", "1.0.0"), "badge": ("1.0.0", "1.0.0"),
         "oneliner": ("基于 Mihomo 内核的网络代理客户端。", "A network proxy client built on the Mihomo core."),
@@ -307,6 +307,20 @@ APPS = [
         "platform": ("PICO", "PICO"),
     },
 ]
+
+# The poster at the top of each app section: the icon's own material as the backdrop (assets/posters/<key>.webp),
+# the round PICO icon, a short line of what the app does, and the app's window cut out of the emulator room
+# (assets/shots/<win>), shown at about its native size so it stays sharp. tone: the text colour on the backdrop.
+POSTERS = {
+    "office": {"win": "office-win", "tone": "dark", "tag": ("写文档\n算表格\n做演示", "Write.\nCalculate.\nPresent.")},
+    "image": {"win": "image-win", "tone": "dark", "tag": ("图层、蒙版\n和 PSD", "Layers, masks\nand PSD")},
+    "video": {"win": "video-workspace", "tone": "dark", "tag": ("剪辑、调色\n混音、交付", "Cut, grade,\nmix and deliver")},
+    "cad": {"win": "cad-win", "tone": "light", "tag": ("建模、检查\n1:1 空间视图", "Model, inspect,\nview at 1:1")},
+    "nas": {"win": "nas-win", "tone": "light", "tag": ("把 NAS\n搬进影院", "Your NAS\nin a cinema")},
+    "transfer": {"win": "transfer-win", "tone": "dark", "tag": ("局域网里\n互传文件", "Files across\nyour network")},
+    "unzip": {"win": "unzip-win", "tone": "dark", "tag": ("先看内容\n再解压", "Look inside,\nthen extract")},
+    "rocket": {"win": "rocket-win", "tone": "light", "tag": ("规则、全局\n直连", "Rule, global\nor direct")},
+}
 
 # Screenshots for the hero strips, top row then bottom row
 HERO_TOP = ["office-slides", "video-workspace", "image-raw", "nas-wall", "cad-model", "transfer-desktop", "office-sheets"]
