@@ -154,11 +154,7 @@ def render(lang):
     for row, keys in (("a", HERO_TOP), ("b", HERO_BOTTOM)):
         cards = "".join(f'<figure class="card">{P.img(k, "", sizes="(max-width: 680px) 300px, 440px", lazy=(row == "b"))}</figure>' for k in keys)
         w(f'    <div class="strip strip-{row}"><div class="track">{cards}{cards}</div></div>\n')
-    w('  </div>\n  <ul class="facts">\n')
-    for pair in SITE["facts"]:
-        big, small = pair[P.i]
-        w(f'    <li><b>{e(big)}</b><span>{e(small)}</span></li>\n')
-    w('  </ul>\n</section>\n')
+    w('  </div>\n</section>\n')
 
     # ---- overview
     w(f'''

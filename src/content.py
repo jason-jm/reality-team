@@ -15,12 +15,6 @@ SITE = {
              "Write a report, run the numbers and present them. Edit photos, cut video and review a product model. Watch films from your NAS, move files between the headset and your computer, open archives and manage a network proxy. The Reality series brings these everyday jobs to PICO Space Pro."),
     "cta_all": ("查看全部 8 款应用", "See all 8 apps"),
     "cta_download": ("下载", "Download"),
-    "facts": [
-        (("8", "款应用"), ("8", "apps")),
-        (("3", "款开源"), ("3", "open source")),
-        (("PICO OS 6", "原生空间应用"), ("PICO OS 6", "native spatial apps")),
-        (("0", "个账号要注册"), ("0", "accounts to create")),
-    ],
     "overview_kicker": ("系列一览", "The series"),
     "overview_h2": ("从办公到影音，每一款都做一件事。", "From office work to movie night, each app does one job well."),
     "overview_p": ("八款应用都用 PICO Spatial SDK 和 SpatialUI 开发，以空间窗口运行，操作方式一致。点任意一款查看它的功能。",

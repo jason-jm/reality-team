@@ -105,10 +105,6 @@ html[lang="zh-CN"] h1 { letter-spacing: -.01em; line-height: 1.08; }
 .card img { width: 100%; height: 100%; object-fit: cover; }
 @keyframes slide { to { transform: translateX(-50%); } }
 
-.facts { margin: 56px auto 0; width: min(900px, 100% - 48px); display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(255,255,255,.12); }
-.facts li { padding: 22px 8px 0; text-align: center; display: grid; gap: 2px; }
-.facts b { font: 700 clamp(22px, 2.6vw, 30px)/1.2 var(--display); letter-spacing: -.01em; }
-.facts span { font-size: 13px; color: rgba(255,255,255,.6); }
 
 /* ------------------------------------------------------------------ overview */
 .overview { padding: 120px 0 110px; background: var(--bg); }
@@ -263,7 +259,6 @@ figcaption { margin-top: 12px; font-size: 13.5px; color: var(--muted); }
   .icon.lg { width: 62px; }
   .dock-name { font-size: 12.5px; } .dock-cat { display: none; }
   .card { width: 300px; } .strip-b .card { width: 260px; }
-  .facts { grid-template-columns: repeat(2, 1fr); row-gap: 18px; }
   .overview, .download { padding: 84px 0; }
   .cards, .common { grid-template-columns: 1fr; }
   .chapter-in { grid-template-columns: auto 1fr; }
