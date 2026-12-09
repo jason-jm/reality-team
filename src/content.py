@@ -182,7 +182,7 @@ APPS = [
         "key": "nas", "chapter": "watch", "theme": "dark", "name": "Reality NAS Player",
         "color": "#3F8FB4", "ink": "#276B87", "tint": "#EAF3F7",
         "category": ("NAS 影音", "NAS video player"),
-        "version": ("1.4.0", "1.4.0"), "badge": ("1.4.0 · 已发布", "1.4.0 · Released"),
+        "version": ("1.4.1", "1.4.1"), "badge": ("1.4.1 · 已发布", "1.4.1 · Released"),
         "oneliner": ("连接 NAS 和媒体服务器，把影片整理成海报墙，在 VR 影院里播放。",
                      "Connect your NAS and media servers, browse films by poster and watch them in a VR cinema."),
         "lede": ("Emby 和 Jellyfin 可以直接浏览服务器已有的媒体库、搜索片名和按季选集。也可以把 NAS 文件和媒体库加入统一海报墙，在头显里续播。",
