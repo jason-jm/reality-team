@@ -146,6 +146,8 @@ html[lang="zh-CN"] .display { letter-spacing: -.005em; line-height: 1.2; }
 .app-intro { padding-top: 34px; }
 .app-intro p { font-size: 16px; color: var(--muted); text-wrap: pretty; }
 .app-links { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+#transfer .app-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 440px; }
+#transfer .app-links .btn { justify-content: center; padding-inline: 8px; text-align: center; }
 /* the poster: the icon's own material behind the round icon, a short line and the app's window, which sits at
    about its native size (700 px wide on a desktop) so the interface stays sharp */
 .poster { margin-top: 56px; }
@@ -214,6 +216,10 @@ figcaption { margin-top: 12px; font-size: 13.5px; color: var(--muted); }
 .dl-app a:hover { color: var(--c); }
 .dl-get { display: flex; flex-wrap: wrap; gap: 6px 14px; }
 .dl-get a { font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1.5px solid var(--c); }
+.dl-row:has(a[href="#transfer"]) .dl-get {
+  display: grid; grid-template-columns: max-content max-content; align-items: start;
+  justify-items: start; gap: 9px 16px; font-size: 14px;
+}
 .dl-get em { font-style: normal; color: var(--muted); }
 
 /* ------------------------------------------------------------------ footer */
@@ -249,6 +255,15 @@ figcaption { margin-top: 12px; font-size: 13.5px; color: var(--muted); }
   .features { grid-template-columns: repeat(2, 1fr); }
   .gallery, .gallery:has(> figure:nth-child(4)), .gallery:has(> figure:nth-child(5)) { grid-template-columns: repeat(3, 1fr); }
 }
+@media (max-width: 799px) {
+  .dl-row { grid-template-columns: 1fr auto; row-gap: 6px; padding: 16px 18px; }
+  .dl-row > :nth-child(3) { display: none; }
+  .dl-row > :nth-child(4) { grid-column: 1 / -1; }
+  .dl-headrow { display: none; }
+}
+@media (min-width: 800px) and (max-width: 1020px) {
+  .dl-row { grid-template-columns: minmax(218px, 1.3fr) minmax(78px, .65fr) 1fr minmax(250px, 1.3fr); column-gap: 10px; padding-inline: 14px; }
+}
 @media (max-width: 680px) {
   :root { --nav: 56px; }
   .brand-by { display: none; }
@@ -273,14 +288,13 @@ figcaption { margin-top: 12px; font-size: 13.5px; color: var(--muted); }
   .app-head { gap: 18px 18px; }
   .features { grid-template-columns: 1fr; }
   .gallery, .gallery:has(> figure:nth-child(4)), .gallery:has(> figure:nth-child(5)) { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .dl-row { grid-template-columns: 1fr auto; row-gap: 6px; padding: 16px 18px; }
-  .dl-row > :nth-child(3) { display: none; }
-  .dl-row > :nth-child(4) { grid-column: 1 / -1; }
-  .dl-headrow { display: none; }
   .lightbox[open] { grid-template-columns: 1fr 1fr; }
   .lightbox figure { grid-column: 1 / -1; grid-row: 1; padding: 64px 12px 12px; }
   .lb-prev, .lb-next { grid-row: 2; align-self: start; }
   .lb-prev { grid-column: 1; } .lb-next { grid-column: 2; }
+}
+@media (max-width: 380px) {
+  #transfer .app-links, .dl-row:has(a[href="#transfer"]) .dl-get { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

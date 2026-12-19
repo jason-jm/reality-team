@@ -83,8 +83,10 @@ def poster(P, a, first, alt):
     </figure>'''
 
 
-def link_label(page, kind):
-    return page.s({"apk": "apk", "source": "source", "site": "site", "releases": "releases"}[kind])
+def app_links(page, app):
+    for kind, url in app["links"]:
+        yield page.s(kind), page.t(url) if isinstance(url, tuple) else url
+
 
 def render(lang):
     P = Page(lang); t = P.t; s = P.s
@@ -199,8 +201,8 @@ def render(lang):
             num += 1
             first, rest = a["shots"][0], a["shots"][1:]
             links = "".join(
-                f'<a class="btn {"btn-accent" if j == 0 else "btn-line"}" href="{e(u)}" rel="noopener">{e(link_label(P, kind))}</a>'
-                for j, (kind, u) in enumerate(a["links"]))
+                f'<a class="btn {"btn-accent" if j == 0 else "btn-line"}" href="{e(u)}" rel="noopener">{e(label)}</a>'
+                for j, (label, u) in enumerate(app_links(P, a)))
             badge = e(t(a["badge"]))
             w(f'''
 <section class="app{" dark" if a.get("theme") == "dark" else ""}" id="{a["key"]}" data-app="{a["key"]}" style="--c:{a["color"]};--ink:{a["ink"]};--tint:{a["tint"]}">
@@ -243,7 +245,7 @@ def render(lang):
       <div class="dl-row dl-headrow" role="row"><span role="columnheader">{e(s("col_app"))}</span><span role="columnheader">{e(s("col_version"))}</span><span role="columnheader">{e(s("col_platform"))}</span><span role="columnheader">{e(s("col_get"))}</span></div>
 ''')
     for a in APPS:
-        links = " ".join(f'<a href="{e(u)}" rel="noopener">{e(link_label(P, kind))}</a>' for kind, u in a["links"])
+        links = " ".join(f'<a href="{e(u)}" rel="noopener">{e(label)}</a>' for label, u in app_links(P, a))
         w(f'''      <div class="dl-row" role="row" style="--c:{a["color"]}"><span role="cell" class="dl-app">{P.icon(a, "sm", label=False)}<a href="#{a["key"]}">{e(a["name"])}</a></span><span role="cell">{e(t(a["version"]))}</span><span role="cell">{e(t(a["platform"]))}</span><span role="cell" class="dl-get">{links or '<em>' + e(s("not_yet")) + '</em>'}</span></div>
 ''')
     w(f'''    </div>

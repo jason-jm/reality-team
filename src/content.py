@@ -2,6 +2,46 @@
 
 GH = "https://github.com/jason-jm"
 
+def published(version, links):
+    return {
+        "version": (version, version),
+        "badge": (f"{version} · 已发布", f"{version} · Released"),
+        "links": links,
+    }
+
+
+def team_release(name, version):
+    tag = f"reality-{name.lower()}-v{version}"
+    base = f"{GH}/reality-team/releases"
+    return published(version, [
+        ("apk", f"{base}/download/{tag}/Reality-{name}-{version}-pico.apk"),
+        ("releases", f"{base}/tag/{tag}"),
+    ])
+
+
+def transfer_release(version):
+    base = f"{GH}/reality-file-transfer/releases/download/v{version}/Reality-File-Transfer"
+    site = "https://jason-jm.github.io/reality-file-transfer/"
+    return published(version, [
+        ("pico", f"{base}-{version}-pico.apk"),
+        ("site", (site, site + "en/")),
+        ("mac_apple", f"{base}-{version}-mac-arm64.dmg"),
+        ("mac_intel", f"{base}-{version}-mac-x64.dmg"),
+        ("win_setup", f"{base}-Setup-{version}-win-x64.exe"),
+        ("win_zip", f"{base}-{version}-win-x64.zip"),
+    ])
+
+
+def video_release(version):
+    base = f"{GH}/reality-video-editor"
+    tag = f"pico-store-kit-{version}"
+    return published(version, [
+        ("apk", f"{base}/releases/download/{tag}/Reality-Video-Editor-{version}-arm64-v8a-release.apk"),
+        ("releases", f"{base}/releases/latest"),
+        ("source", base),
+    ])
+
+
 SITE = {
     "title": ("Reality 系列 · The Reality Team", "The Reality Series · The Reality Team"),
     "description": ("Reality Team 为 PICO Space Pro 打造的八款应用：文档表格演示、修图、视频剪辑、工业设计评审、NAS 观影、跨设备传文件、解压缩和网络代理。",
@@ -39,11 +79,16 @@ SITE = {
     "specs": ("规格", "Details"),
     "download_kicker": ("下载", "Download"),
     "download_h2": ("获取 Reality 系列应用", "Get the Reality apps"),
-    "download_p": ("已发布的版本可以从 GitHub 下载 APK，安装到 PICO Space Pro。其余应用还没有公开下载。",
-                   "Released versions can be downloaded as APK files from GitHub and installed on PICO Space Pro. The other apps are not yet available for public download."),
+    "download_p": ("在 PICO Space Pro 上安装应用，请下载 APK。用 Reality File Transfer 与电脑互传文件时，请再下载对应的 Mac 或 Windows 版本。",
+                   "Choose an APK for PICO Space Pro. To transfer files to or from a computer, also download Reality File Transfer for Mac or Windows."),
     "col_app": ("应用", "App"), "col_version": ("版本", "Version"), "col_platform": ("平台", "Platforms"), "col_get": ("获取", "Get it"),
     "not_yet": ("暂未提供下载", "Not yet available"),
     "apk": ("下载 APK", "Download APK"), "source": ("源代码", "Source code"), "site": ("官网", "Website"), "releases": ("发布页", "Releases"),
+    "pico": ("PICO · APK", "PICO · APK"),
+    "mac_apple": ("Mac · Apple 芯片", "Mac · Apple silicon"),
+    "mac_intel": ("Mac · Intel", "Mac · Intel"),
+    "win_setup": ("Windows · EXE", "Windows · EXE"),
+    "win_zip": ("Windows · ZIP", "Windows · ZIP"),
     "footer_note": ("PICO 与 PICO Space Pro 是其各自所有者的商标。本站展示的界面截图来自 PICO OS 6 模拟器。",
                     "PICO and PICO Space Pro are trademarks of their respective owners. Screenshots on this site were taken in the PICO OS 6 emulator."),
     "close": ("关闭", "Close"), "prev": ("上一张", "Previous"), "next": ("下一张", "Next"),
@@ -87,11 +132,10 @@ APPS = [
         "key": "image", "chapter": "create", "name": "Reality Image Studio",
         "color": "#4F7FCB", "ink": "#335FA8", "tint": "#EEF2FA",
         "category": ("图像编辑", "Image editor"),
-        "version": ("1.0.0", "1.0.0"), "badge": ("1.0.0", "1.0.0"),
+        **team_release("Image-Studio", "1.0.1"),
         "oneliner": ("基于图层的图像编辑器，支持 Photoshop PSD 导入导出。", "A layer-based image editor with Photoshop PSD import and export."),
         "lede": ("画布是一个浮动窗口，左边是工具栏，右边是面板。图层、蒙版、调整图层、滤镜和修复工具都在头显里完成。",
                  "The canvas floats in its own window with tools on the left and panels on the right. Layers, masks, adjustment layers, filters and retouching all run on the headset."),
-        "links": [],
         "shots": [("image-raw", ("Camera Raw 滤镜调整一张海边照片", "The Camera Raw filter on a seaside photo")),
                   ("image-mask", ("图层蒙版与选区", "A layer mask and selection")),
                   ("image-spatial", ("空间图层视图：图层沿深度方向展开", "Spatial Layer View spreads the layers out in depth")),
@@ -118,11 +162,10 @@ APPS = [
         "key": "video", "chapter": "create", "theme": "dark", "name": "Reality Video Editor",
         "color": "#E8833A", "ink": "#B4561C", "tint": "#FDF1E6",
         "category": ("视频剪辑", "Video editor"),
-        "version": ("1.0.1", "1.0.1"), "badge": ("1.0.1 · 已发布", "1.0.1 · Released"),
+        **video_release("1.0.2"),
         "oneliner": ("离线视频剪辑：从粗剪、调色、混音到导出成片。", "Offline video editing, from rough cut through color and sound to export."),
         "lede": ("素材留在设备上，不需要账号或网络。超宽布局里源监视器和时间线监视器并排，下面是多条轨道。",
                  "Your footage stays on the device, with no account or internet connection. In the ultrawide layout the source and timeline monitors sit side by side above the tracks."),
-        "links": [("releases", f"{GH}/reality-video-editor/releases/latest"), ("source", f"{GH}/reality-video-editor")],
         "shots": [("video-workspace", ("源监视器和时间线监视器并排", "Source and timeline monitors side by side")),
                   ("video-timeline", ("多轨时间线：画面、字幕和两条音轨", "The multitrack timeline with shots, subtitles and two audio tracks")),
                   ("video-color", ("调色：RGB 分量示波器和一级色轮", "Color: the RGB parade and primary wheels")),
@@ -214,12 +257,11 @@ APPS = [
         "key": "transfer", "chapter": "tools", "name": "Reality File Transfer",
         "color": "#3C7DD0", "ink": "#255FAA", "tint": "#EDF4FC",
         "category": ("跨设备传文件", "File transfer"),
-        "version": ("1.0.0", "1.0.0"), "badge": ("1.0.0", "1.0.0"),
+        **transfer_release("1.0.1"),
         "oneliner": ("PICO、Mac、Windows 之间在局域网里互传文件，不经过云端。",
                      "Send files between PICO, Mac and Windows over your local network, without the cloud."),
         "lede": ("设备在同一个局域网内会互相发现，任意多台 PICO、Mac、PC 之间都能双向传输，不需要账号。",
                  "Devices on the same network find each other. Send in both directions between any number of PICO headsets, Macs and PCs, with no account."),
-        "links": [],
         "shots": [("transfer-incoming", ("收到来自 MacBook Pro 的文件时确认接收", "Confirming files sent from a MacBook Pro")),
                   ("transfer-desktop", ("Mac 版：选择设备，拖入文件发送", "On the Mac: choose a device and drop files to send")),
                   ("transfer-previews", ("PICO 端按类型浏览本机文件", "Browsing the headset’s files by type")),
@@ -245,11 +287,10 @@ APPS = [
         "key": "unzip", "chapter": "tools", "name": "Reality Unzip",
         "color": "#E0A12A", "ink": "#9A6A00", "tint": "#FDF6E3",
         "category": ("压缩与解压", "Archive manager"),
-        "version": ("1.0 RC", "1.0 RC"), "badge": ("1.0 候选版", "1.0 release candidate"),
+        **team_release("Unzip", "1.0.1"),
         "oneliner": ("在头显上打开、预览、解压和创建压缩包。", "Open, preview, extract and create archives on the headset."),
         "lede": ("基于 7-Zip、Zstandard、LZ4 和 Brotli。不用先解压就能看压缩包里的文本和图片，只解压需要的文件。",
                  "Built on 7-Zip, Zstandard, LZ4 and Brotli. Look inside an archive’s text and pictures without extracting, then extract only what you need."),
-        "links": [],
         "shots": [("unzip-browse", ("浏览下载目录里的压缩包", "Browsing archives in Downloads")),
                   ("unzip-photos", ("压缩包内的图片总览", "Picture overview inside an archive")),
                   ("unzip-preview", ("不解压，直接预览压缩包里的图片", "Previewing a picture without extracting it")),
@@ -275,11 +316,10 @@ APPS = [
         "key": "rocket", "chapter": "tools", "name": "Reality Rocket",
         "color": "#3358D4", "ink": "#2041A8", "tint": "#EDF1FD",
         "category": ("网络代理", "Proxy client"),
-        "version": ("1.0.0", "1.0.0"), "badge": ("1.0.0", "1.0.0"),
+        **team_release("Rocket", "1.0.1"),
         "oneliner": ("基于 Mihomo 内核的网络代理客户端。", "A network proxy client built on the Mihomo core."),
         "lede": ("内置 arm64 版 Mihomo（Clash.Meta）内核。配置、节点、分流规则、连接和日志分成七个页面，在头显里管理。",
                  "It bundles the Mihomo (Clash.Meta) core for arm64. Profiles, nodes, rules, connections and logs each have their own page on the headset."),
-        "links": [],
         "shots": [("rocket-dashboard", ("仪表盘：连接状态、实时速率和常用网站延迟", "Dashboard: connection state, live traffic and site latency")),
                   ("rocket-rules", ("分流规则：按域名把流量分给直连、代理或拦截", "Routing rules send each domain direct, through the proxy or to the block list")),
                   ("rocket-settings", ("系统设置", "Settings"))],
